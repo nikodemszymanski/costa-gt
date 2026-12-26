@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090f19">
+<title>{{nazwa}} · Nikodem 3D</title>
+<style>
+:root{--lime:#d3ff39;--frost:#f7f8f3;--dim:#b6becb;--ink:#0c101a;--glass:rgba(6,12,23,.78);--line:#ffffff36;--u:min(1vw,1.79vh);--pad:5vw;font:600 16px "Segoe UI",Arial,sans-serif;color:var(--frost)}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+html,body{overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#111622;overflow:hidden}
+button{border:0;color:inherit;font:inherit;cursor:pointer;background:transparent;touch-action:none;padding:0;transition:filter .14s,background .14s,transform .18s}button:hover{filter:brightness(1.15)}button:focus-visible{outline:2px solid white;outline-offset:4px}button:active{filter:brightness(.77)}
+[hidden]{display:none!important}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}button svg,.icon{width:1.26em;height:1.26em}svg.art{stroke:none;fill:currentColor}
+#track,#garage,#play,#panel,.shade,#boot{position:absolute;inset:0;width:100%;height:100%;height:100dvh}
+#track{display:block;object-fit:fill}#garage{background:linear-gradient(90deg,rgba(4,9,19,.97),rgba(6,10,19,.88) 20%,rgba(7,11,18,.50) 35%,transparent 58%),linear-gradient(0deg,#060914c9,transparent 27%)}
+header,footer,.topright,.row,.mode,.setting,.control,.head,.meta,.tag,.hudline{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);justify-content:space-between}header{top:4.3vh}footer{bottom:4.2vh}
+.tag,.small,.meta,.control,.mode,.chip,.setting,footer,.eyebrow,.hint,.racebtn,.hudlabel,.sound{font-size:clamp(10px,.84vw,16px);font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.tag{font:900 italic clamp(13px,1.22vw,21px) Arial,sans-serif;letter-spacing:.04em;gap:.62em}.tag svg{width:2.15em;color:var(--lime)}.tag b{color:var(--lime)}
+.topright{gap:.54em}.ico,.chip{display:grid;place-content:center;height:clamp(35px,3.05vw,54px);width:clamp(36px,3.05vw,54px);border:1px solid #ffffff35;background:rgba(9,16,26,.76);border-radius:5px}.ico:hover,.chip:hover{background:#343c44}
+.chip{width:auto;padding:0 1.15em;letter-spacing:.08em;display:flex;gap:.62em;align-items:center}.chip:before{content:"";height:.59em;width:.59em;background:#a2a7b4;border-radius:100%}.chip[aria-pressed=true]:before{background:var(--lime);box-shadow:0 0 12px #d2fc46a1}#fps{font-size:clamp(10px,.79vw,14px);font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:white;white-space:nowrap;text-shadow:0 1px 7px #03040e;position:absolute;top:calc(4.3vh + clamp(40px,3.5vw,60px));right:var(--pad);pointer-events:none}
+#garageMain{position:absolute;left:var(--pad);top:49.8%;transform:translateY(-50%);width:34.1em;font-size:var(--u)}
+#logo{width:32.3em;color:var(--frost);margin-left:-.25em;filter:drop-shadow(0 .46em .14em #0004)}
+.meta{margin-top:1.48em;gap:.94em;letter-spacing:.095em;font-size:clamp(10px,.86em,18px);color:#e6e7ea}.meta i{height:4px;width:4px;background:var(--lime);transform:skew(-16deg)}
+.custom{width:29.3em;margin-top:3em}.setting{letter-spacing:.135em;font-size:clamp(10px,.85em,16px);font-weight:750;gap:1.06em;color:#d3d8e4}.setting strong{color:var(--lime);font-weight:700}.setting:after{content:"";flex:1;height:1px;background:var(--line)}
+#paints,.weather{display:flex;gap:.48em;margin-top:1em}
+#paints{margin-left:.29em}#paints button{width:3.15em;height:2.17em;transform:skew(-13deg);background-color:var(--c);border:1px solid #ffffff57;background-image:linear-gradient(158deg,#ffffff4d,transparent 53%,#0003);position:relative}
+#paints button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px;z-index:2}
+#paints button:hover{transform:skew(-13deg) translateY(-3px)}
+#paints button[aria-pressed=true]:after{content:"";position:absolute;top:.48em;left:1.21em;width:.41em;height:.86em;border:solid white;border-width:0 .2em .21em 0;transform:rotate(40deg);filter:drop-shadow(0 1px 3px #0009)}
+.weather{width:100%;gap:.48em;margin-top:1.64em}.mode{gap:.55em;border:1px solid var(--line);border-radius:3px;height:3.45em;justify-content:center;flex:1;background:#0d1526a6;font-size:clamp(10px,.82em,16px);letter-spacing:.05em}.mode svg{width:1.62em;height:1.62em}.mode[aria-pressed=true]{color:var(--lime);border-color:#d3ff39ba;background:#d3ff3919}
+.racebtn{display:flex;justify-content:center;align-items:center;gap:1em;position:relative;font:900 italic 1.6em Arial,sans-serif;letter-spacing:.05em;min-height:2.7em;background:var(--lime);color:#0f1216;clip-path:polygon(2.9% 0,100% 0,97.1% 100%,0 100%);width:100%;margin-top:1.28em}
+.racebtn svg{width:1.35em;stroke-width:3.2}.racebtn:hover{transform:translateX(3px)}
+.control{gap:.32em;font-size:inherit;letter-spacing:.05em;color:#d3d9df}kbd{display:inline-grid;place-content:center;font:700 1.045em "Segoe UI",sans-serif;line-height:1;min-width:1.94em;height:1.94em;border-radius:4px;border:1px solid #ffffff5b;color:white;padding:0 .48em;margin-right:.1em;background:#171c2aa6}
+footer{font-size:clamp(10px,.86vw,16px);gap:2em}footer .row{gap:1.74em}.control span{margin-left:.38em}
+#record{display:flex;gap:1em;align-items:center;font-variant-numeric:tabular-nums;line-height:1.5}#record strong{font:italic 900 1.56em Arial,sans-serif;color:var(--lime);letter-spacing:0}
+#play{background:linear-gradient(180deg,#000a,transparent 19%,transparent 72%,#0006);pointer-events:none;--x:3.1vw;font-size:var(--u);text-shadow:0 .2em .6em #02091ac7}
+#play button{pointer-events:auto}#place,#laps,#time,#navigator,#bottom,#msg,#count,#map,#speedo,#viewnote,#actions{position:absolute}
+#place{left:var(--x);top:4vh}.hudlabel,.eyebrow{font-size:clamp(11px,1em,18px);letter-spacing:.14em;font-weight:800}
+#place .hudline,#laps .hudline{font:italic 900 5.7em/.95 Arial,sans-serif;margin-top:.04em;letter-spacing:-.05em}
+#place .hudline small,#laps .hudline small{color:#ededee;font-size:.44em;margin-left:.16em;letter-spacing:0;align-self:end;margin-bottom:.2em}
+#laps{left:13.2vw;top:4vh}#laps .hudline{font-size:3em;margin-top:.16em}
+#time,#count,#navigator,#msg,#viewnote{left:50%;transform:translateX(-50%);text-align:center}
+#time{top:3.35vh}#clock{font:italic 900 4.23em/1 Arial,sans-serif;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+#timer{line-height:1;margin-top:.42em;letter-spacing:.09em;font-size:clamp(10px,.92em,17px);font-variant-numeric:tabular-nums}
+#actions{display:flex;gap:.54em;right:var(--x);top:4vh;font-size:clamp(14px,1.21em,21px)}
+#navigator{top:18vh;display:flex;gap:1em;align-items:center;text-shadow:none}.pace{background:var(--glass);border-radius:4px;display:flex;align-items:center;gap:.65em;padding:.6em 1em;font-size:clamp(12px,1.05em,19px);font-weight:800;letter-spacing:.05em}.pace svg{height:2.04em;width:2.04em;stroke-width:3.25;color:var(--lime)}
+#msg{top:30%;background:var(--lime);color:#060a10;text-shadow:none;font:900 italic clamp(14px,1.5em,30px) Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:.45em 1.1em;clip-path:polygon(.38em 0,100% 0,calc(100% - .38em) 100%,0 100%);white-space:nowrap}
+#count{top:30%;font:italic 900 10.8em/.9 Arial,sans-serif;color:#fff;filter:drop-shadow(0 5px 0 #050a18a6)}
+#map{bottom:5.8vh;left:var(--x);width:19em;height:7.6em;filter:drop-shadow(0 2px 3px #050512)}
+#speedo{right:var(--x);bottom:5.6vh;width:18em;text-align:right}
+#velocity{font:900 italic 6.52em/.87 Arial,sans-serif;letter-spacing:-.06em;margin-right:.09em}
+#speedo .hudline{justify-content:flex-end;align-items:flex-end}.gearbox{display:grid;justify-items:center;gap:.36em;margin-left:.69em;font-size:1em}
+#gear{display:block;background:var(--lime);color:var(--ink);min-width:1.56em;font:900 italic 2.21em/1.28 Arial,sans-serif;text-align:center;text-shadow:none;transform:skew(-8deg)}
+#rpm{position:relative;height:.65em;margin:1em 0 .56em;background:#fff4;mask:repeating-linear-gradient(90deg,black 0,black 3.6%,transparent 3.6%,transparent 4.4%);transform:skew(-21deg)}#rpm b{display:block;position:absolute;inset:0;background:linear-gradient(90deg,var(--lime) 72%,#ff6439 87%);clip-path:inset(0 var(--cut,70%) 0 0)}
+#slide{height:1.42em;color:var(--lime);font-style:italic;letter-spacing:.08em}#viewnote{bottom:5.9vh;font-size:clamp(10px,1em,18px);font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+#panel,#boot{display:grid;place-content:center;background:#040811a6;backdrop-filter:blur(7px);text-align:center;z-index:8}
+#panel>div{font-size:clamp(11px,min(1.05vw,1.76vh),19px);width:min(86vw,32em)}
+#panel h2{font:900 italic 4.4em/.98 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.05em;margin:.27em 0}
+#panel p{color:#dae1ed;line-height:1.71;margin:1em auto}
+#panel .eyebrow,#boot strong{color:var(--lime)}#panel .secondary{margin-top:1.08em;font-size:1.03em;letter-spacing:.075em;text-transform:uppercase;border-bottom:1px solid #ffffff69;padding:.45em}
+#panel .row{gap:2.35em;justify-content:center}#panel .racebtn{margin-top:1.35em}
+#boot{background:#0b1019;gap:1.1em;z-index:15;padding:7vw}#boot strong{font:900 italic 5vw Arial,sans-serif}#info{color:#dae1ef}
+#touch{display:none}.tbtn{width:clamp(49px,7.55vw,95px);height:clamp(53px,8.6vw,99px);background:#0b14229e;border-radius:11px;border:1px solid #ffffff63;display:grid;place-items:center;touch-action:none;font-size:12px;text-shadow:0 1px 5px black;font-weight:800} .tbtn svg{height:57%;width:57%;stroke-width:2.42}.tbtn[data-down]{background:#d3ff39bd;color:#111}
+@media(any-pointer:coarse),(max-width:700px){
+  #touch{position:absolute;inset:auto 3vw max(4vh,env(safe-area-inset-bottom));display:flex;align-items:end;justify-content:space-between}#touch .row{gap:1.35vw;align-items:end}
+  #touch [data-key=KeyW]{height:clamp(68px,10.4vw,128px);color:var(--lime);border-color:var(--lime)}
+  #touch [data-key=Space]{width:clamp(52px,7.2vw,96px);height:clamp(44px,7.5vw,96px);font-size:11px}
+  #touch [data-down][data-key=KeyW]{color:#081009}
+  #speedo{bottom:calc(max(4vh,env(safe-area-inset-bottom)) + clamp(68px,10.4vw,128px) + 5px);font-size:.86em}
+  #map{bottom:calc(max(4vh,env(safe-area-inset-bottom)) + clamp(53px,8.6vw,99px) + 7px)}
+  #tips{display:none}
+}
+@media(max-aspect-ratio:1.06){
+  :root{--pad:6vw;--u:min(2.25vw,1.18vh)}
+  #garage{background:linear-gradient(180deg,#060c1abc,transparent 32%,transparent 54%,#07101efa 78%)}
+  #garageMain{inset:0;transform:none;width:100%}#logo{position:absolute;left:50%;top:11.9%;transform:translateX(-50%);width:27.7em}
+  .meta{position:absolute;top:31%;left:50%;transform:translateX(-50%);margin:0;justify-content:center;font-size:clamp(9px,2.25vw,14px);white-space:nowrap;text-shadow:0 2px 7px #000}
+  .custom{position:absolute;width:min(86vw,41em);bottom:7%;left:50%;transform:translateX(-50%);margin:0}
+  #paints{justify-content:space-between}#paints button{width:11%;height:3.45em}#paints button[aria-pressed=true]:after{top:24%;left:40%;height:1.23em;width:.65em}
+  .mode{font-size:max(10px,1.05em);height:4em}.racebtn{font-size:1.95em;height:3.05em;margin-top:.88em}
+  header{z-index:1;top:max(env(safe-area-inset-top),2.8vh)}#fps{top:8.1vh}footer{bottom:1.85vh;justify-content:center}.tag{font-size:12px}.chip{font-size:10px}
+  #play{font-size:min(1.8vw,1.55vh)}#place,#laps,#actions{top:3vh}#time{top:11vh}#clock{font-size:6em}#laps{left:22vw}.hudlabel{font-size:9px}#navigator{top:21.2vh}
+  #count{top:35%;font-size:14em}#map{width:23em;height:9.2em}
+  #speedo{font-size:1.07em}
+  .tbtn{width:15vw;height:17vw}#touch [data-key=KeyW]{height:21vw}#touch [data-key=Space]{height:13vw}
+  #touch .row{gap:2vw}#speedo,#map{bottom:calc(5vh + 22vw)}#viewnote{bottom:2.15vh}
+  #panel>div{font-size:min(3.15vw,2.2vh)}
+}
+@media(max-height:530px) and (orientation:landscape){
+  :root{--pad:4vw;--u:1.7vh}.tag{font-size:10px}.ico,.chip{height:30px}.ico{width:32px}.topright{gap:4px}
+  .custom{width:34em;margin-top:1.9em}.setting,.mode{font-size:9px}.mode{height:3.05em}.meta{font-size:9px;gap:.66em}
+  #paints button{width:3.78em;height:2.74em}#garageMain{top:56%}.weather{margin-top:1.42em}.racebtn{font-size:1.8em;margin-top:.9em}#record{font-size:8px}.hudlabel{font-size:8px}#laps{left:15vw}
+  #panel>div{font-size:min(1.72vw,2.6vh)}#tips{display:none}
+}
+
+/* Arcade event selector */
+#garageMain{top:50%}#logo{width:27.7em}.custom,.selection{width:29.3em;margin-top:1.48em}
+.series,.event{display:flex;align-items:center;width:100%}
+.series{gap:.64em}.series button{flex:1.34;color:#dddfe5;font:800 italic clamp(11px,.97em,20px) Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:.68em .4em;border-bottom:2px solid #ffffff47;background:#13192484;transform:skew(-10deg)}
+.series button:first-child{flex:1}.series [aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#ccff2b17}
+.event{justify-content:space-between;gap:.48em;margin:.64em 0;background:linear-gradient(105deg,#091326c9,#222c3a84);border:1px solid #ffffff28;border-radius:4px}
+.event>div{flex:1}.event strong,.event small{display:block;white-space:nowrap}
+.event strong{font:italic 900 1.48em/1.2 Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+.event small{color:#d2daea;font-size:clamp(10px,.78em,17px);line-height:1.7}
+.step{font-size:1.22em;padding:0 .54em;height:4.05em;color:var(--lime);border-radius:4px}.step:hover{background:#ffffff16}.step svg{stroke-width:3.1}
+#circuit{width:6.15em;stroke:var(--lime);stroke-width:16;filter:drop-shadow(0 0 .42em #caff4b5e)}
+.weather{margin-top:1.24em}.custom .racebtn{margin-top:.98em}
+#points{position:absolute;left:var(--x);top:18.1vh;line-height:1.16;font:italic 900 1.88em Arial,sans-serif;letter-spacing:.025em;text-shadow:1px 2px 3px #02081c,0 1px 12px #080b0db8}
+#mult{color:var(--lime);margin-left:.34em}#reward{font-size:max(.68em,10px);letter-spacing:.05em;color:var(--lime);text-transform:uppercase}
+#buffs{display:grid;justify-items:start;gap:.32em;font-size:clamp(10px,.57em,17px);margin-top:.45em}
+#buffs b{position:relative;padding:.41em .75em .47em;background:#091324eb;border-left:.23em solid var(--tint);transform:skew(-9deg);color:var(--tint);text-transform:uppercase;letter-spacing:.055em}
+#buffs b:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--remaining);background:var(--tint)}
+#outNotice{width:fit-content;padding:.48em .7em;margin:.4em 0;background:#101321f2;border-left:.3em solid #ff633b;color:var(--lime);transform:skew(-9deg);font:italic 900 clamp(11px,1.08vw,20px) Arial,sans-serif;letter-spacing:.045em;line-height:1.1;text-transform:uppercase}
+#lamps,#intro{position:absolute;left:50%;transform:translateX(-50%);display:flex}
+#lamps{top:21%;gap:.71em;padding:.57em 1.35em;border-radius:8em;background:#070d19cc}
+#lamps i{height:1.93em;width:1.93em;border-radius:100%;background:#464858;box-shadow:inset 0 .24em .36em #080c13a8}
+#lamps .lit{background:#ff5439;box-shadow:0 0 1.2em #f82910,inset .15em .21em .3em #ffeccc}
+#lamps.go i{background:var(--lime);box-shadow:0 0 1em #cefd38,inset .15em .2em .3em white}
+#intro{bottom:7%;flex-direction:column;align-items:center;gap:.43em;font:900 italic min(1.45em,2.5vw) Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+#radio{font-size:max(10px,.65em);letter-spacing:.12em;color:var(--lime)}
+#count{font-size:10em;text-shadow:.02em .045em 0 #0d1a29,.047em .068em 0 #ee482c}
+#streaks{position:absolute;inset:0;opacity:0;transition:opacity .16s;background:repeating-conic-gradient(from 35deg at 50% 48%,transparent 0deg 3.4deg,#dbfff853 3.46deg,transparent 3.62deg 9deg,#d9ff405f 9.05deg,transparent 9.18deg 15.6deg);mask-image:radial-gradient(ellipse at center,transparent 56%,#0009 90%);box-shadow:inset 0 0 5em #caff3d69}
+#play.boost #streaks{opacity:1}#play.boost #velocity{color:var(--lime)}
+#ranking{display:grid;gap:.19em;text-align:left;font-variant-numeric:tabular-nums}#ranking h3{color:var(--lime);margin:0 0 .25em;text-transform:uppercase;font-size:1em;letter-spacing:.1em}
+#ranking div{display:grid;grid-template-columns:2fr 1fr auto;padding:.36em 1em;background:#112034bd}#ranking .player{background:var(--lime);color:var(--ink)}
+#ranking div>span:last-child{text-align:right}#ranking:not([hidden])+.racebtn{margin-top:.76em}
+@media(max-aspect-ratio:1.06){
+  #garageMain{top:0}#logo{width:23em;top:11%}.selection{position:absolute;width:min(86vw,41em);left:50%;transform:translateX(-50%);top:22%;margin:0}
+  .series button{font-size:clamp(10px,1.29em,18px);height:3.02em}
+  .event strong{font-size:1.94em}.event small{font-size:1.21em}.event{margin:.51em 0}
+  #circuit{width:7.4em}.step{height:3.72em;font-size:1.7em}
+  .custom{width:min(86vw,41em);margin-top:0}
+  #points{top:10.6vh;font-size:2.35em}#actions{gap:.38em}
+  #lamps{top:28.5%}#intro{bottom:30%;font-size:1.95em}
+  #intro strong{font-size:1em}#count{font-size:13em}
+  .topright{gap:.36em}#fps{right:4vw}
+  #garage header{left:4vw;right:4vw}.tag{gap:.32em}.tag svg{width:1.65em}
+}
+@media(max-width:360px){.tag svg{display:none}#play .ico{width:31px;height:31px}}
+@media(max-height:530px) and (orientation:landscape){
+  #logo{width:23em}.custom,.selection{width:36em;margin-top:1.03em}#garageMain{top:55%}
+  .event strong{font-size:max(12px,1.8em)}.event small{font-size:9px}.event{margin:.68em 0}.step{font-size:1.7em;height:3.27em}
+  .series button{font-size:10px;padding:.59em .4em}
+  .custom .racebtn{margin-top:.8em}#paints{justify-content:space-between}#paints button{width:11%}
+  #points{top:20vh}#lamps{top:22%}#intro{bottom:8.5%;font-size:1.82em}
+  #ranking div{padding:.22em 1em}
+}
+#warning{display:flex;align-items:center;gap:.58em;position:absolute;top:17.5%;left:50%;transform:translateX(-50%) skew(-6deg);background:#100f12ef;color:white;text-transform:uppercase;font:italic 900 clamp(12px,1.3vw,25px) Arial,sans-serif;letter-spacing:.035em;text-shadow:none;white-space:nowrap;padding-left:.7em;box-shadow:0 3px 0 #ef6228}
+#warning svg{color:#ff8934;width:1.65em;height:1.65em;stroke-width:2.7}
+#warning #range{color:#ffa760;font-size:.88em;min-width:3em}
+#warning b{display:flex;align-items:center;gap:.42em;background:var(--lime);color:#131922;padding:.36em .7em}
+#warning #escape{stroke-width:3.9;color:currentColor}
+#warning.cold{box-shadow:0 3px 0 #6fccff}#warning.cold svg,#warning.cold #range{color:#8fd9ff}
+#warning.cold b{background:#9fddff}#warning.cold #escape{color:#101820}
+#warning.cold #hazardIcon{display:none}#warning:not(.cold) #iceIcon{display:none}
+@media(max-aspect-ratio:1.06){#warning{top:22.7%}}
+@media(max-height:530px) and (orientation:landscape){#warning{top:21%;font-size:11px}}
+.graphicsButton.chip{padding:0 1em;gap:.56em;white-space:nowrap;letter-spacing:.045em}
+.graphicsButton.chip:before{display:none}.graphicsButton strong,.graphicsButton svg:first-child{color:var(--lime)}
+.graphicsButton svg:first-child{width:1.55em;height:1.55em}.graphicsButton svg:last-child{width:1em;stroke-width:2.5}
+#rt:disabled{opacity:.55;cursor:default}
+#pauseQuality{position:absolute;top:4.3vh;right:var(--pad)}
+#graphics{position:fixed;inset:auto var(--pad) auto auto;top:calc(4.3vh + clamp(44px,3.8vw,66px));margin:0;
+  width:min(92vw,24em);max-height:88dvh;padding:1.08em 1.15em .9em;color:var(--frost);
+  font-size:clamp(14px,1.05vw,19px);border:1px solid #ffffff3d;border-radius:8px;
+  background:linear-gradient(125deg,#1d2737f7,#090e19fa 65%);box-shadow:0 12px 54px #02061775}
+#graphics::backdrop{background:#02071847}
+body:has(#graphics[open]) #fps{visibility:hidden}
+#graphics .row{justify-content:space-between}
+#graphics h2{margin:0;font:italic 900 1.33em Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+#graphics h2:before{display:inline-block;content:"";height:.77em;width:.22em;background:var(--lime);transform:skew(-15deg);margin-right:.55em}
+#graphicsClose{width:2.35em;height:2.35em;display:grid;place-content:center;background:#fff1;border-radius:4px}
+#qualities{margin:.88em 0;display:grid;gap:.32em}
+#qualities button{display:grid;grid-template-columns:5.6em 1fr 1em;align-items:center;text-align:left;padding:.64em .85em;
+  min-height:3.58em;background:#ffffff09;border:1px solid #ffffff17;border-radius:4px}
+#qualities button:hover{background:#ffffff18}
+#qualities b{text-transform:uppercase;font:italic 900 1.02em Arial,sans-serif;letter-spacing:-.02em}
+#qualities small{font-weight:500;line-height:1.28;color:#c7cfdd;margin-right:.55em}
+#qualities [aria-pressed=true]{color:var(--lime);border-color:#d3ff39bf;background:#cafd2912}
+#qualities [aria-pressed=true] small{color:#f3f7df}
+#qualities [aria-pressed=true]:after{content:"";width:.38em;height:.72em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg) translateY(-.1em)}
+#graphics .readout{font-size:.77em;letter-spacing:.06em;text-transform:uppercase;color:#ced6e3;font-variant-numeric:tabular-nums}
+#graphics #qualityFPS{color:var(--lime)}
+@media(max-width:700px){
+  #quality span{display:none}#quality.chip{padding:0 .72em;gap:.38em}
+  #graphics{right:4vw;top:calc(max(2.8vh,env(safe-area-inset-top)) + 44px)}
+}
+@media(max-width:425px){#garage .tag span{display:none}#garage .tag svg{display:block;width:2.25em}}
+@media(max-width:355px){#quality.chip{padding:0 .55em}#quality svg:last-child{display:none}#garage .topright{gap:4px}#rt{padding:0 .85em}}
+@media(max-height:530px){
+  #graphics{top:50%;transform:translateY(-50%);max-height:98dvh;font-size:clamp(12px,3.5vh,15px);padding:.6em 1em;width:min(92vw,26em)}
+  #qualities{margin:.5em 0;gap:.23em}#qualities button{min-height:3.1em;padding:.35em .72em}
+  #pauseQuality{top:2vh;right:2vw}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="displayIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M8 13v-2m4 2V9m4 4V7"/></symbol>
+<symbol id="downIcon" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10m0-10L3.3 17M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.7L7 5M17 19l-1-4.3 4-.7M4 14l4 .7L7 19M17 5l-1 4.3 4 .7"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1-.7-7.9 6.6 6.6 0 0 1 12.8 1.6A3.2 3.2 0 0 1 19 15H6ZM9 18l-1 3m5-3-1 4m5-4-1 3"/></symbol>
+<symbol id="variable" viewBox="0 0 24 24"><path d="M7 12a4 4 0 1 1 6-5M10 1v2M2 9h2M4 3l1.6 1.6M16 3l-1 1M4 15l1-1M8 20a4 4 0 1 1 .8-7.9A5.6 5.6 0 0 1 19.6 14a3 3 0 0 1 0 6Z"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 8a6 6 0 0 1 0 8M19 4a11 11 0 0 1 0 16"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="arrows" viewBox="0 0 24 24"><path d="m4 5 6 7-6 7m9-14 6 7-6 7"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+</defs></svg>
+<canvas id="track" aria-label="Costa GT Rally"></canvas>
+<main id="garage">
+  <header>
+    <span class="tag"><svg class="art" viewBox="0 0 53 24"><path d="M1 24 9 0h9l8 11L30 0h8l-8 24h-8l-9-12-4 12Zm34 0 8-24h9l-8 24Z"/></svg><span>NIKODEM <b>3D</b></span></span>
+    <div class="topright">
+      <button id="quality" class="chip graphicsButton" title="Jakość grafiki (G)" aria-haspopup="dialog" aria-controls="graphics" hidden><svg><use href="#displayIcon"/></svg><span>Grafika</span><strong>Auto</strong><svg><use href="#downIcon"/></svg></button>
+      <button id="rt" class="chip" title="Śledzenie promieni" aria-label="Ray tracing" aria-pressed="false">RT</button>
+      <button class="ico audio" aria-pressed="true" title="Dźwięk (M)" aria-label="Dźwięk"><svg><use href="#speaker"/></svg></button>
+      <button class="ico" id="full" title="Pełny ekran (F)" aria-label="Pełny ekran"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <section id="garageMain">
+    <svg class="art" id="logo" viewBox="0 0 824 302" role="img" aria-label="Costa GT Rally">
+      <g transform="translate(55 1) skewX(-13)" fill-rule="evenodd">
+        <path d="M103 0H41C14 0 0 15 0 40S14 80 41 80H101V62H44Q24 62 24 40T44 18H103Z"/>
+        <path d="M151 0H183Q222 0 222 40T183 80H151Q112 80 112 40T151 0Z M155 18Q136 18 136 40T155 62H179Q198 62 198 40T179 18Z"/>
+        <path d="M331 0H259C239 0 230 9 230 25S239 49 258 49H304Q311 49 311 56Q311 63 304 63H231V80H307Q335 80 335 55Q335 31 307 31H261Q254 31 254 24Q254 17 261 17H331Z"/>
+        <path d="M343 0H441V18H404V80H380V18H343Z"/>
+        <path d="M418 80L465 0H492L538 80H511L503 65H453L445 80Z M462 49H495L478 18Z"/>
+        <path d="M670 0H599Q559 0 559 40T599 80H664V32H608V48H642V62H603Q583 62 583 40T603 18H670Z"/>
+        <path d="M678 0H776V18H739V80H715V18H678Z"/>
+        <g transform="translate(0 104)" fill="#d3ff39">
+          <path d="M0 0H118Q164 0 164 49V73Q164 107 134 117L175 190H117L80 125H50V190H0ZM50 41V83H103Q115 83 115 70V54Q115 41 103 41Z" fill-rule="evenodd"/>
+          <path d="M168 190 211 0H309L343 190H289L284 154H230L222 190ZM238 113H278L267 42H253Z" fill-rule="evenodd"/>
+          <path d="M352 0H403V145H473V190H352ZM486 0H537V145H605V190H486ZM577 0H633L664 68 699 0H757L687 122V190H636V120Z"/>
+          <path d="M710 190 745 128H773L738 190Z" fill="#fff"/><path d="M748 190 783 128H811L776 190Z" fill="#ff5a31"/>
+        </g>
+      </g>
+    </svg>
+    <section class="selection">
+      <div class="series">
+        <button id="solo" aria-pressed="true">Wyścig</button>
+        <button id="cup" aria-pressed="false">Puchar · 4 trasy</button>
+      </div>
+      <div class="event">
+        <button id="prevRoute" class="step" aria-label="Poprzednia trasa" title="Poprzednia trasa (Q)"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+        <div aria-live="polite"><strong id="location"></strong><small id="detail"></small></div>
+        <svg id="circuit" viewBox="0 0 584 234"><path id="shape"/></svg>
+        <button id="nextRoute" class="step" aria-label="Następna trasa" title="Następna trasa (E)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <div class="custom">
+      <div class="setting">Lakier <strong id="finish"></strong></div>
+      <div id="paints" role="group" aria-label="Kolor samochodu"></div>
+      <div class="weather" role="group" aria-label="Pogoda">
+        <button class="mode" data-weather="0"><svg><use href="#variable"/></svg>Zmienna</button>
+        <button class="mode" data-weather="1"><svg><use href="#sun"/></svg>Słońce</button>
+        <button class="mode" data-weather="2"><svg><use id="precipIcon" href="#rain"/></svg><span id="precipLabel">Deszcz</span></button>
+      </div>
+      <button id="start" class="racebtn"><span id="go">Start</span> <svg><use href="#arrows"/></svg></button>
+    </div>
+  </section>
+  <footer>
+    <div class="row" id="tips">
+      <div class="control"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Jazda</span></div>
+      <div class="control"><kbd>Spacja</kbd><span>Ręczny</span></div>
+      <div class="control"><kbd>Q</kbd><kbd>E</kbd><span>Trasa</span></div>
+      <div class="control"><kbd>C</kbd><span>Kamera</span></div>
+      <div class="control"><kbd>Enter</kbd><span>Start</span></div>
+    </div>
+    <div id="record">Rekord <strong id="best">--:--.---</strong></div>
+  </footer>
+</main>
+<section id="play" hidden>
+  <div id="streaks"></div>
+  <div id="points"><span id="score">000000</span><b id="mult"></b><div id="outNotice" hidden></div><div id="reward"></div><div id="buffs"></div></div>
+  <div id="intro"><strong id="tracklabel"></strong><span id="radio"></span></div>
+  <div id="place"><div class="hudlabel">Pozycja</div><div class="hudline"><span id="rank">6</span><small>/ 6</small></div></div>
+  <div id="laps"><div class="hudlabel">Okrążenie</div><div class="hudline"><span id="lap">1</span><small>/ 2</small></div></div>
+  <div id="time"><div id="clock">30</div><div id="timer">00:00.000</div></div>
+  <div id="actions">
+      <button class="ico audio" aria-label="Dźwięk" title="Dźwięk (M)"><svg><use href="#speaker"/></svg></button>
+    <button class="ico" id="camera" aria-label="Zmień kamerę" title="Kamera (C)"><svg><use href="#cam"/></svg></button>
+    <button class="ico" id="pauseGame" aria-label="Pauza" title="Pauza (Esc)"><svg><use href="#pause"/></svg></button>
+  </div>
+  <div id="warning" hidden>
+    <svg id="iceIcon"><use href="#snow"/></svg><svg id="hazardIcon" viewBox="0 0 32 32"><path d="M16 3 2 28h28Z M16 12v7 M16 23v.4"/></svg>
+    <strong id="dangerType"></strong><span id="range"></span>
+    <b><svg id="escape" viewBox="0 0 32 32"><path d="M3 16h24 M18 6l10 10-10 10"/></svg><span id="dodge"></span></b>
+  </div>
+  <div id="navigator"><div class="pace"><svg id="turn" viewBox="0 0 32 32"><path d="M6 28v-8q0-10 10-10h10m-6-7 7 7-7 7"/></svg><span id="distance"></span></div></div>
+  <div id="lamps"><i></i><i></i><i></i></div><div id="count"></div><div id="msg" hidden></div>
+  <canvas id="map" width="584" height="234" aria-label="Mapa z pozycjami aut"></canvas>
+  <div id="speedo">
+    <div class="hudline"><span id="velocity">0</span><div class="gearbox"><span id="gear">1</span><span class="hudlabel">km/h</span></div></div>
+    <div id="rpm"><b></b></div><div id="slide" class="hudlabel"></div>
+  </div>
+  <div id="viewnote"></div>
+  <div id="touch">
+    <div class="row"><button class="tbtn" data-key="KeyA" aria-label="Lewo"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="tbtn" data-key="KeyD" aria-label="Prawo"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+    <div class="row"><button class="tbtn" data-key="Space">RĘCZNY</button><button class="tbtn" data-key="KeyS" aria-label="Hamulec"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><button class="tbtn" data-key="KeyW" aria-label="Gaz"><svg viewBox="0 0 24 24"><path d="m5 18 7-7 7 7M5 11l7-7 7 7"/></svg></button></div>
+  </div>
+</section>
+<span id="fps"></span>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+  <button id="pauseQuality" class="chip graphicsButton" title="Jakość grafiki (G)" aria-haspopup="dialog" aria-controls="graphics" hidden><svg><use href="#displayIcon"/></svg><span>Grafika</span><strong>Auto</strong><svg><use href="#downIcon"/></svg></button>
+  <div><div class="eyebrow" id="kicker">Puchar Zatoki</div><h2 id="title">Pauza</h2>
+    <p id="description"></p><div id="ranking" hidden></div><button id="primary" class="racebtn"></button>
+    <div class="row"><button id="again" class="secondary">Od nowa</button><button id="home" class="secondary">Garaż</button></div>
+  </div>
+</section>
+<dialog id="graphics" aria-labelledby="graphicsTitle">
+  <div class="row"><h2 id="graphicsTitle">Jakość grafiki</h2><button id="graphicsClose" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="qualities" role="group" aria-label="Profil grafiki">
+    <button data-quality="auto"><b>Auto</b><small>Dopasowuje jakość do FPS</small></button>
+    <button data-quality="ultra"><b>Ultra</b><small>Pełne odbicia i więcej detali</small></button>
+    <button data-quality="high"><b>High</b><small>Wyraźne cienie i wygładzanie</small></button>
+    <button data-quality="medium"><b>Medium</b><small>Lżejsze efekty, bez RT</small></button>
+    <button data-quality="low"><b>Low</b><small>Priorytet płynności, bez RT</small></button>
+  </div>
+  <div class="row readout"><span id="qualityStats"></span><span id="qualityFPS"></span></div>
+</dialog>
+<div id="boot"><strong>COSTA GT RALLY</strong><div id="info">Przygotowuję tor…</div><button id="reload" class="secondary" hidden>Spróbuj ponownie</button><button id="safeMode" class="secondary" hidden>Uruchom w trybie Low</button></div>
+<!--SILNIK-->
+</body>
+</html>
